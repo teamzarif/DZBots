@@ -1,0 +1,6 @@
+{
+  "name": "UCBOT SMS Reader",
+  "description": "Personal payment gateway SMS forwarder for bKash, Nagad, and Rocket",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

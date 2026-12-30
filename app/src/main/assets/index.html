@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCBOT SMS Reader</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body { background-color: #090A15; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif; }
+        .card { background-color: #131629; border: 1px solid #1E223D; }
+        .input-field { background-color: #1A1E36; border: 1px solid #2A2F50; color: white; }
+        .input-field:focus { border-color: #10B981; outline: none; }
+    </style>
+</head>
+<body class="p-4 max-w-md mx-auto min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6 pt-2">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-lg">
+                ⚡
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight">UCBOT SMS Reader</h1>
+                <p class="text-xs text-slate-400">Payment Gateway Forwarder</p>
+            </div>
+        </div>
+        <span id="connectionBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/20 text-red-400">
+            OFFLINE
+        </span>
+    </header>
+
+    <!-- Main Container -->
+    <div class="space-y-4">
+
+        <!-- Server Config Card -->
+        <div class="card rounded-2xl p-4 shadow-lg">
+            <h2 class="text-sm font-semibold text-slate-300 mb-3 flex items-center gap-2">
+                ⚙️ Server & Credentials
+            </h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="text-xs text-slate-400 mb-1 block">Server URL</label>
+                    <input type="text" id="serverUrl" class="input-field w-full px-3 py-2.5 rounded-xl text-sm" placeholder="https://your-server.com">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 mb-1 block">Admin Username</label>
+                    <input type="text" id="username" class="input-field w-full px-3 py-2.5 rounded-xl text-sm" placeholder="Username">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 mb-1 block">Admin Password</label>
+                    <input type="password" id="password" class="input-field w-full px-3 py-2.5 rounded-xl text-sm" placeholder="••••••••">
+                </div>
+                <button onclick="handleConnect()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm transition active:scale-95 shadow-md shadow-emerald-500/20">
+                    Connect & Authenticate
+                </button>
+            </div>
+        </div>
+
+        <!-- Wallet Gateways Card -->
+        <div class="card rounded-2xl p-4 shadow-lg">
+            <h2 class="text-sm font-semibold text-slate-300 mb-3 flex items-center gap-2">
+                💳 Active Wallet Gateways
+            </h2>
+            <div class="space-y-2">
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#1A1E36] cursor-pointer">
+                    <span class="text-sm font-medium">bKash (Personal)</span>
+                    <input type="checkbox" id="onBkash" onchange="saveToggles()" class="w-5 h-5 accent-emerald-500 rounded">
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#1A1E36] cursor-pointer">
+                    <span class="text-sm font-medium">Nagad (Personal)</span>
+                    <input type="checkbox" id="onNagad" onchange="saveToggles()" class="w-5 h-5 accent-emerald-500 rounded">
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#1A1E36] cursor-pointer">
+                    <span class="text-sm font-medium">Rocket (Personal)</span>
+                    <input type="checkbox" id="onRocket" onchange="saveToggles()" class="w-5 h-5 accent-emerald-500 rounded">
+                </label>
+            </div>
+        </div>
+
+        <!-- Control Center Card (Start / Stop) -->
+        <div class="card rounded-2xl p-4 shadow-lg">
+            <h2 class="text-sm font-semibold text-slate-300 mb-3 flex items-center gap-2">
+                🕹️ Service Control Center
+            </h2>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+                <button onclick="startService()" class="py-2.5 rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-600/30 font-semibold text-xs transition active:scale-95">
+                    ▶ Start Service
+                </button>
+                <button onclick="stopService()" class="py-2.5 rounded-xl bg-red-600/20 border border-red-500/30 text-red-400 hover:bg-red-600/30 font-semibold text-xs transition active:scale-95">
+                    ⏹ Stop Service
+                </button>
+            </div>
+            <button onclick="sendTestSms()" class="w-full py-2.5 rounded-xl bg-[#1A1E36] hover:bg-[#252A4A] text-slate-200 font-semibold text-xs transition mb-2">
+                🧪 Send Test SMS to Server
+            </button>
+            <button onclick="requestBattery()" class="w-full py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 hover:bg-amber-500/20 font-semibold text-xs transition">
+                ⚡ Disable Battery Optimization
+            </button>
+        </div>
+
+        <!-- Telemetry Status Card -->
+        <div class="card rounded-2xl p-4 shadow-lg bg-[#111322]">
+            <h2 class="text-sm font-semibold text-emerald-400 mb-2 flex items-center gap-2">
+                📊 Live Telemetry Status
+            </h2>
+            <div id="statusText" class="text-xs text-slate-300 font-medium mb-1">Not connected</div>
+            <div id="serviceStatus" class="text-xs text-slate-400 font-mono whitespace-pre-line leading-relaxed">Initializing...</div>
+        </div>
+
+        <!-- Tips Footer -->
+        <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs space-y-1">
+            <p class="font-bold">⚠️ Reliability Notice:</p>
+            <p>1. Disable Battery Optimization.<br>2. MIUI users: Enable Autostart.<br>3. Lock app in Recent Tasks.</p>
+        </div>
+
+    </div>
+
+    <script>
+        function loadConfig() {
+            if (window.Android && typeof window.Android.getConfig === 'function') {
+                let json = window.Android.getConfig();
+                try {
+                    let data = JSON.parse(json);
+                    document.getElementById('serverUrl').value = data.server || '';
+                    document.getElementById('username').value = data.user || '';
+                    document.getElementById('password').value = data.pass || '';
+                    document.getElementById('onBkash').checked = !!data.on_bkash;
+                    document.getElementById('onNagad').checked = !!data.on_nagad;
+                    document.getElementById('onRocket').checked = !!data.on_rocket;
+                    
+                    let badge = document.getElementById('connectionBadge');
+                    if (data.connected) {
+                        badge.innerText = 'ONLINE';
+                        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400';
+                    } else {
+                        badge.innerText = 'OFFLINE';
+                        badge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/20 text-red-400';
+                    }
+                } catch(e) {}
+            }
+        }
+
+        function saveToggles() {
+            let bkash = document.getElementById('onBkash').checked;
+            let nagad = document.getElementById('onNagad').checked;
+            let rocket = document.getElementById('onRocket').checked;
+            if (window.Android && typeof window.Android.saveToggles === 'function') {
+                window.Android.saveToggles(bkash, nagad, rocket);
+            }
+        }
+
+        function handleConnect() {
+            let server = document.getElementById('serverUrl').value;
+            let user = document.getElementById('username').value;
+            let pass = document.getElementById('password').value;
+            saveToggles();
+            if (window.Android && typeof window.Android.connect === 'function') {
+                window.Android.connect(server, user, pass);
+            }
+        }
+
+        function startService() {
+            saveToggles();
+            if (window.Android && typeof window.Android.startService === 'function') {
+                window.Android.startService();
+            }
+        }
+
+        function stopService() {
+            if (window.Android && typeof window.Android.stopService === 'function') {
+                window.Android.stopService();
+            }
+        }
+
+        function sendTestSms() {
+            if (window.Android && typeof window.Android.sendTestSms === 'function') {
+                window.Android.sendTestSms();
+            }
+        }
+
+        function requestBattery() {
+            if (window.Android && typeof window.Android.requestBattery === 'function') {
+                window.Android.requestBattery();
+            }
+        }
+
+        function updateTelemetry(status, telemetry) {
+            document.getElementById('statusText').innerText = status;
+            document.getElementById('serviceStatus').innerText = telemetry;
+            loadConfig();
+        }
+
+        setInterval(loadConfig, 3000);
+        window.onload = loadConfig;
+    </script>
+</body>
+</html>
