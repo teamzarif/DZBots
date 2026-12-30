@@ -3,23 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>UCBOT SMS Reader — Ultimate</title>
+    <title>UCBOT SMS Reader — Ultra</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-0: #010208;
+            --bg-0: #020308;
             --emerald: #10B981;
             --emerald-light: #34D399;
-            --emerald-dark: #047857;
             --text-1: #F8FAFC;
             --text-2: #CBD5E1;
             --text-3: #94A3B8;
             --text-4: #64748B;
-            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-            --smooth: cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
@@ -33,246 +30,218 @@
             overflow-x: hidden;
             font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
             position: relative;
-            -webkit-font-smoothing: antialiased;
         }
 
         /* ═══════════════════════════════════════════
-           ANIMATED BACKGROUND SYSTEM
+           DEEP SPACE BACKGROUND
         ═══════════════════════════════════════════ */
-        .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-
-        .bg-mesh {
-            position: absolute; inset: 0;
-            background:
-                radial-gradient(at 15% 5%, rgba(16,185,129,0.22) 0%, transparent 45%),
-                radial-gradient(at 85% 15%, rgba(59,130,246,0.18) 0%, transparent 45%),
-                radial-gradient(at 50% 85%, rgba(139,92,246,0.18) 0%, transparent 45%),
-                radial-gradient(at 95% 95%, rgba(236,72,153,0.14) 0%, transparent 45%),
-                #010208;
-            animation: meshShift 30s ease-in-out infinite alternate;
+        .space-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
         }
 
-        @keyframes meshShift { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(25deg); } }
-
-        .bg-blob {
-            position: absolute; border-radius: 50%;
-            filter: blur(90px); opacity: 0.6; mix-blend-mode: screen;
-            will-change: transform;
-        }
-
-        .bg-blob-1 { width: 600px; height: 600px; background: radial-gradient(circle, #10B981, transparent 70%); top: -200px; left: -150px; animation: morph1 25s ease-in-out infinite; }
-        .bg-blob-2 { width: 500px; height: 500px; background: radial-gradient(circle, #3B82F6, transparent 70%); top: 30%; right: -200px; animation: morph2 28s ease-in-out infinite; }
-        .bg-blob-3 { width: 550px; height: 550px; background: radial-gradient(circle, #8B5CF6, transparent 70%); bottom: -200px; left: 20%; animation: morph3 26s ease-in-out infinite; }
-        .bg-blob-4 { width: 400px; height: 400px; background: radial-gradient(circle, #EC4899, transparent 70%); top: 60%; left: 55%; animation: morph4 22s ease-in-out infinite; }
-
-        @keyframes morph1 { 0%,100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: translate(0,0) rotate(0deg) scale(1); } 50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: translate(80px,60px) rotate(180deg) scale(1.15); } }
-        @keyframes morph2 { 0%,100% { border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%; transform: translate(0,0) rotate(0deg) scale(1); } 50% { border-radius: 70% 30% 50% 50% / 30% 70% 40% 60%; transform: translate(-90px,70px) rotate(-180deg) scale(1.20); } }
-        @keyframes morph3 { 0%,100% { border-radius: 50% 50% 30% 70% / 70% 30% 50% 50%; transform: translate(0,0) rotate(0deg) scale(1); } 50% { border-radius: 30% 70% 60% 40% / 60% 40% 50% 50%; transform: translate(70px,-80px) rotate(180deg) scale(1.12); } }
-        @keyframes morph4 { 0%,100% { border-radius: 60% 40% 60% 40% / 40% 60% 40% 60%; transform: translate(0,0) rotate(0deg) scale(1); } 50% { border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%; transform: translate(-70px,-60px) rotate(-180deg) scale(1.25); } }
-
-        /* Star field */
-        .star-field {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        .space-grid {
+            position: absolute;
+            inset: 0;
             background-image:
-                radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.7), transparent),
-                radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.5), transparent),
-                radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.6), transparent),
-                radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.5), transparent),
-                radial-gradient(1px 1px at 10% 60%, rgba(255,255,255,0.4), transparent),
-                radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.6), transparent),
-                radial-gradient(1.5px 1.5px at 30% 50%, rgba(16,185,129,0.8), transparent),
-                radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.5), transparent),
-                radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.4), transparent);
-            animation: twinkle 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes twinkle {
-            0% { opacity: 0.4; }
-            100% { opacity: 0.9; }
-        }
-
-        .grid-overlay {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background-image:
-                linear-gradient(rgba(16,185,129,0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(16,185,129,0.07) 1px, transparent 1px);
+                linear-gradient(rgba(16,185,129,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16,185,129,0.06) 1px, transparent 1px);
             background-size: 60px 60px;
             mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent 75%);
             -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent 75%);
             animation: gridDrift 40s linear infinite;
         }
 
-        @keyframes gridDrift { 0% { background-position: 0 0; } 100% { background-position: 60px 60px; } }
+        @keyframes gridDrift {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
 
-        #particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.7; }
-        #confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.55;
+            mix-blend-mode: screen;
+            will-change: transform;
+        }
+
+        .blob-1 { width: 550px; height: 550px; background: radial-gradient(circle, rgba(16,185,129,0.55), transparent 65%); top: -180px; left: -120px; animation: float1 22s ease-in-out infinite; }
+        .blob-2 { width: 450px; height: 450px; background: radial-gradient(circle, rgba(59,130,246,0.45), transparent 65%); top: 25%; right: -180px; animation: float2 26s ease-in-out infinite; }
+        .blob-3 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(139,92,246,0.45), transparent 65%); bottom: -200px; left: 15%; animation: float3 24s ease-in-out infinite; }
+        .blob-4 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(236,72,153,0.35), transparent 65%); top: 55%; left: 55%; animation: float4 20s ease-in-out infinite; }
+
+        @keyframes float1 { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(70px,50px) scale(1.15); } 66% { transform: translate(30px,90px) scale(0.92); } }
+        @keyframes float2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-80px,60px) scale(1.20); } }
+        @keyframes float3 { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(60px,-70px) scale(1.12); } 66% { transform: translate(-45px,-35px) scale(0.88); } }
+        @keyframes float4 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-60px,-50px) scale(1.25); } }
 
         .grain {
-            position: fixed; inset: 0; z-index: 2; pointer-events: none;
-            opacity: 0.045; mix-blend-mode: overlay;
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.045;
+            mix-blend-mode: overlay;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
+        /* Cursor spotlight */
         .cursor-glow {
-            position: fixed; width: 600px; height: 600px; border-radius: 50%;
-            pointer-events: none; z-index: 1;
-            background: radial-gradient(circle, rgba(16,185,129,0.12), transparent 55%);
-            filter: blur(60px); transform: translate(-50%, -50%);
-            transition: opacity 0.4s ease; opacity: 0;
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle, rgba(16,185,129,0.10), transparent 55%);
+            filter: blur(60px);
+            transform: translate(-50%, -50%);
+            transition: opacity 0.4s ease;
+            opacity: 0;
         }
 
-        .cursor-trail {
-            position: fixed; width: 6px; height: 6px; border-radius: 50%;
-            pointer-events: none; z-index: 95;
-            background: radial-gradient(circle, #34D399, rgba(16,185,129,0.4));
-            box-shadow: 0 0 12px rgba(16,185,129,0.8);
-        }
-
-        main { position: relative; z-index: 3; }
+        main { position: relative; z-index: 2; }
 
         /* ═══════════════════════════════════════════
-           REAL LIQUID GLASS — TRUE REFRACTION
+           ULTRA LIQUID GLASS CARD
         ═══════════════════════════════════════════ */
-        .liquid-glass {
+        .glass {
             position: relative;
-            border-radius: 28px;
-            isolation: isolate;
-            transition: all 0.6s var(--spring);
-        }
-
-        .liquid-glass .lg-backdrop {
-            position: absolute; inset: 0;
-            border-radius: 28px;
-            overflow: hidden;
-            z-index: -1;
-            backdrop-filter: url(#liquid-refract) blur(0.5px) saturate(1.8) brightness(1.1);
-            -webkit-backdrop-filter: url(#liquid-refract) blur(0.5px) saturate(1.8) brightness(1.1);
-        }
-
-        @supports not (backdrop-filter: url(#liquid-refract)) {
-            .liquid-glass .lg-backdrop {
-                backdrop-filter: blur(24px) saturate(190%);
-                -webkit-backdrop-filter: blur(24px) saturate(190%);
-            }
-        }
-
-        .liquid-glass .lg-body {
-            position: relative;
-            z-index: 1;
-            border-radius: 28px;
+            border-radius: 26px;
             background: linear-gradient(145deg,
-                rgba(255,255,255,0.10) 0%,
-                rgba(255,255,255,0.02) 45%,
-                rgba(255,255,255,0.01) 55%,
-                rgba(255,255,255,0.06) 100%);
-            border: 1px solid rgba(255,255,255,0.14);
+                rgba(255,255,255,0.09) 0%,
+                rgba(255,255,255,0.03) 45%,
+                rgba(255,255,255,0.02) 55%,
+                rgba(255,255,255,0.07) 100%);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255,255,255,0.10);
             box-shadow:
                 0 10px 40px rgba(0,0,0,0.45),
-                inset 0 1px 0 rgba(255,255,255,0.25),
-                inset 0 -1px 0 rgba(0,0,0,0.30),
-                inset 1px 0 0 rgba(255,255,255,0.08),
-                inset -1px 0 0 rgba(255,255,255,0.08);
+                inset 0 1px 0 rgba(255,255,255,0.16),
+                inset 0 -1px 0 rgba(0,0,0,0.22);
             overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
         }
 
-        .liquid-glass .lg-body::before {
+        /* Top specular line */
+        .glass::before {
             content: '';
-            position: absolute; inset: 0;
-            border-radius: 28px; padding: 1.5px;
-            background: linear-gradient(145deg,
-                rgba(255,255,255,0.60) 0%,
-                rgba(255,255,255,0.10) 25%,
-                rgba(255,255,255,0.02) 50%,
-                rgba(255,255,255,0.10) 75%,
-                rgba(16,185,129,0.50) 100%);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none; z-index: 2;
-        }
-
-        .liquid-glass .lg-body::after {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0;
+            position: absolute;
+            top: 0; left: 0; right: 0;
             height: 1px;
             background: linear-gradient(90deg,
                 transparent 0%,
-                rgba(255,255,255,0.70) 15%,
-                rgba(255,255,255,0.35) 50%,
-                rgba(255,255,255,0.70) 85%,
+                rgba(255,255,255,0.50) 20%,
+                rgba(255,255,255,0.25) 50%,
+                rgba(255,255,255,0.50) 80%,
                 transparent 100%);
-            z-index: 3; pointer-events: none;
+            z-index: 2;
+            pointer-events: none;
         }
 
-        .lg-caustic {
-            position: absolute; inset: 0;
-            border-radius: 28px; pointer-events: none; z-index: 2;
-            background:
-                radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,255,255,0.14), transparent 60%),
-                radial-gradient(ellipse 40% 30% at 100% 100%, rgba(16,185,129,0.10), transparent 60%);
-            mix-blend-mode: overlay;
+        /* Bottom emerald refraction */
+        .glass::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 8%; right: 8%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(16,185,129,0.45), transparent);
+            z-index: 2;
+            pointer-events: none;
         }
 
-        .lg-shimmer {
-            position: absolute; top: 0; left: -100%;
-            width: 60%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+        /* Radial top glow inside card */
+        .glass-refract {
+            position: absolute;
+            inset: 0;
+            border-radius: 26px;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(ellipse 55% 45% at 50% 0%, rgba(255,255,255,0.12), transparent 65%);
+        }
+
+        /* Shimmer sweep */
+        .glass-shimmer {
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
             transform: skewX(-20deg);
-            pointer-events: none; z-index: 4;
+            pointer-events: none;
+            z-index: 3;
             animation: shimmerSweep 4s ease-in-out infinite;
         }
 
-        @keyframes shimmerSweep { 0%, 100% { left: -100%; } 50% { left: 150%; } }
+        @keyframes shimmerSweep {
+            0%, 100% { left: -100%; }
+            50% { left: 150%; }
+        }
 
-        .liquid-glass:hover .lg-body {
-            border-color: rgba(255,255,255,0.22);
+        .glass:hover {
+            border-color: rgba(255,255,255,0.18);
             box-shadow:
                 0 14px 48px rgba(0,0,0,0.55),
-                0 0 80px rgba(16,185,129,0.12),
-                inset 0 1px 0 rgba(255,255,255,0.32),
-                inset 0 -1px 0 rgba(0,0,0,0.35),
-                inset 1px 0 0 rgba(255,255,255,0.12),
-                inset -1px 0 0 rgba(255,255,255,0.12);
+                0 0 80px rgba(16,185,129,0.10),
+                inset 0 1px 0 rgba(255,255,255,0.22),
+                inset 0 -1px 0 rgba(0,0,0,0.28);
             transform: translateY(-2px);
         }
 
         /* ═══════════════════════════════════════════
-           BUTTONS
+           MAGNETIC BUTTON
         ═══════════════════════════════════════════ */
         .magnetic {
             position: relative;
-            transition: transform 0.5s var(--spring);
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
             will-change: transform;
         }
 
         .liquid-btn {
-            position: relative; border-radius: 16px; overflow: hidden;
-            cursor: pointer; transition: all 0.35s var(--smooth);
-            border: none; font-family: inherit;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            border: none;
+            font-family: inherit;
         }
 
         .liquid-btn::before {
             content: '';
-            position: absolute; inset: 0;
+            position: absolute;
+            inset: 0;
             background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent 50%);
-            pointer-events: none; z-index: 1;
+            pointer-events: none;
+            z-index: 1;
         }
 
         .liquid-btn::after {
             content: '';
-            position: absolute; top: 0; left: -100%;
-            width: 60%; height: 100%;
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%;
+            height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.40), transparent);
             transform: skewX(-20deg);
-            transition: left 0.7s var(--smooth);
-            z-index: 2; pointer-events: none;
+            transition: left 0.7s cubic-bezier(0.4,0,0.2,1);
+            z-index: 2;
+            pointer-events: none;
         }
 
         .liquid-btn:hover::after { left: 130%; }
 
         .btn-primary {
             background: linear-gradient(135deg, #10B981 0%, #059669 45%, #047857 100%);
-            color: #031410; font-weight: 800; padding: 15px 16px; font-size: 13px;
+            color: #031410;
+            font-weight: 800;
+            padding: 14px 16px;
+            font-size: 13px;
             letter-spacing: 0.02em;
             box-shadow:
                 0 8px 28px rgba(16,185,129,0.40),
@@ -294,32 +263,43 @@
         .btn-glass {
             background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
             border: 1px solid rgba(255,255,255,0.12);
-            color: var(--text-2); border-radius: 16px; padding: 12px 14px;
-            font-size: 12px; font-weight: 700;
-            transition: all 0.35s var(--smooth);
+            color: var(--text-2);
+            border-radius: 15px;
+            padding: 12px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
             cursor: pointer;
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.10);
-            display: flex; align-items: center; justify-content: center; gap: 6px;
-            position: relative; overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
         }
 
         .btn-glass::before {
             content: '';
-            position: absolute; inset: 0;
+            position: absolute;
+            inset: 0;
             background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent 50%);
             pointer-events: none;
         }
 
         .btn-glass:hover {
             background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
-            border-color: rgba(255,255,255,0.22); color: var(--text-1);
+            border-color: rgba(255,255,255,0.22);
+            color: var(--text-1);
             box-shadow: 0 8px 20px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.18);
         }
 
         .btn-start {
             background: linear-gradient(145deg, rgba(16,185,129,0.18), rgba(16,185,129,0.04));
-            border: 1px solid rgba(16,185,129,0.35); color: #34D399;
+            border: 1px solid rgba(16,185,129,0.35);
+            color: #34D399;
             box-shadow: 0 4px 16px rgba(16,185,129,0.15), inset 0 1px 0 rgba(255,255,255,0.15), 0 0 20px rgba(16,185,129,0.08);
         }
 
@@ -329,20 +309,10 @@
             box-shadow: 0 8px 24px rgba(16,185,129,0.25), inset 0 1px 0 rgba(255,255,255,0.20), 0 0 32px rgba(16,185,129,0.15);
         }
 
-        .btn-start.active {
-            background: linear-gradient(145deg, rgba(16,185,129,0.35), rgba(16,185,129,0.12));
-            box-shadow: 0 8px 32px rgba(16,185,129,0.40), inset 0 1px 0 rgba(255,255,255,0.25), 0 0 48px rgba(16,185,129,0.30);
-            animation: activePulse 2s ease-in-out infinite;
-        }
-
-        @keyframes activePulse {
-            0%, 100% { box-shadow: 0 8px 32px rgba(16,185,129,0.40), inset 0 1px 0 rgba(255,255,255,0.25), 0 0 48px rgba(16,185,129,0.30); }
-            50% { box-shadow: 0 8px 32px rgba(16,185,129,0.60), inset 0 1px 0 rgba(255,255,255,0.25), 0 0 64px rgba(16,185,129,0.50); }
-        }
-
         .btn-stop {
             background: linear-gradient(145deg, rgba(239,68,68,0.16), rgba(239,68,68,0.03));
-            border: 1px solid rgba(239,68,68,0.32); color: #F87171;
+            border: 1px solid rgba(239,68,68,0.32);
+            color: #F87171;
             box-shadow: 0 4px 16px rgba(239,68,68,0.12), inset 0 1px 0 rgba(255,255,255,0.12);
         }
 
@@ -354,7 +324,8 @@
 
         .btn-amber {
             background: linear-gradient(145deg, rgba(245,158,11,0.14), rgba(245,158,11,0.03));
-            border: 1px solid rgba(245,158,11,0.28); color: #FBBF24;
+            border: 1px solid rgba(245,158,11,0.28);
+            color: #FBBF24;
             box-shadow: 0 4px 16px rgba(245,158,11,0.10), inset 0 1px 0 rgba(255,255,255,0.10);
         }
 
@@ -363,60 +334,42 @@
             border-color: rgba(245,158,11,0.45);
         }
 
-        /* Loading spinner */
-        .btn-loading {
-            position: relative;
-            color: transparent !important;
-        }
-
-        .btn-loading::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 18px; height: 18px;
-            margin: -9px 0 0 -9px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: #fff;
-            border-radius: 50%;
-            animation: spin 0.7s linear infinite;
-            z-index: 10;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-
+        /* Ripple effect */
         .ripple {
-            position: absolute; border-radius: 50%;
+            position: absolute;
+            border-radius: 50%;
             transform: scale(0);
             animation: rippleAnim 0.6s ease-out;
             background: rgba(255,255,255,0.35);
-            pointer-events: none; z-index: 5;
+            pointer-events: none;
+            z-index: 5;
         }
 
-        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
 
         /* ═══════════════════════════════════════════
-           INPUT
+           LIQUID INPUT
         ═══════════════════════════════════════════ */
         .input-liquid {
             width: 100%;
             background: linear-gradient(145deg, rgba(0,0,0,0.40), rgba(0,0,0,0.22));
             border: 1px solid rgba(255,255,255,0.10);
-            color: var(--text-1); border-radius: 16px;
-            padding: 14px 14px 14px 46px;
-            font-size: 14px; font-weight: 500;
-            transition: all 0.35s var(--smooth);
+            color: var(--text-1);
+            border-radius: 15px;
+            padding: 13px 14px 13px 44px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
             outline: none;
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), inset 0 -1px 0 rgba(0,0,0,0.30);
         }
 
         .input-liquid::placeholder { color: var(--text-4); font-weight: 400; }
-
-        .input-liquid:hover {
-            border-color: rgba(255,255,255,0.18);
-            background: linear-gradient(145deg, rgba(0,0,0,0.48), rgba(0,0,0,0.28));
-        }
-
+        .input-liquid:hover { border-color: rgba(255,255,255,0.18); background: linear-gradient(145deg, rgba(0,0,0,0.48), rgba(0,0,0,0.28)); }
         .input-liquid:focus {
             border-color: var(--emerald);
             background: linear-gradient(145deg, rgba(0,0,0,0.55), rgba(0,0,0,0.32));
@@ -425,76 +378,59 @@
                 0 0 28px rgba(16,185,129,0.25),
                 inset 0 1px 0 rgba(255,255,255,0.08),
                 inset 0 -1px 0 rgba(0,0,0,0.40);
-            transform: translateY(-1px);
-        }
-
-        .input-liquid.valid {
-            border-color: rgba(16,185,129,0.50);
-            box-shadow:
-                0 0 0 3px rgba(16,185,129,0.12),
-                inset 0 1px 0 rgba(255,255,255,0.08),
-                inset 0 -1px 0 rgba(0,0,0,0.40);
         }
 
         /* ═══════════════════════════════════════════
-           WALLET
+           WALLET ROW
         ═══════════════════════════════════════════ */
         .wallet {
             background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
             border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 18px;
-            padding: 13px 14px;
-            display: flex; align-items: center; justify-content: space-between;
+            border-radius: 17px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             cursor: pointer;
-            transition: all 0.5s var(--spring);
-            position: relative; overflow: hidden;
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 2px 8px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
         }
 
         .wallet::before {
             content: '';
-            position: absolute; inset: 0;
-            opacity: 0; transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .wallet::after {
-            content: '';
             position: absolute;
-            top: 0; left: -100%;
-            width: 60%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.6s var(--smooth);
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
             pointer-events: none;
         }
 
-        .wallet:hover::after { left: 130%; }
-
-        .wallet:hover {
-            border-color: rgba(255,255,255,0.16);
-            transform: translateY(-2px) scale(1.01);
-        }
-
-        .w-bkash::before { background: linear-gradient(135deg, rgba(236,72,153,0.22), transparent 70%); }
-        .w-nagad::before { background: linear-gradient(135deg, rgba(249,115,22,0.22), transparent 70%); }
-        .w-rocket::before { background: linear-gradient(135deg, rgba(168,85,247,0.22), transparent 70%); }
+        .wallet:hover { border-color: rgba(255,255,255,0.16); transform: translateY(-1px); }
+        .w-bkash::before { background: linear-gradient(135deg, rgba(236,72,153,0.20), transparent 70%); }
+        .w-nagad::before { background: linear-gradient(135deg, rgba(249,115,22,0.20), transparent 70%); }
+        .w-rocket::before { background: linear-gradient(135deg, rgba(168,85,247,0.20), transparent 70%); }
 
         .wallet:has(input:checked)::before { opacity: 1; }
-        .w-bkash:has(input:checked) { border-color: rgba(236,72,153,0.50); box-shadow: 0 4px 24px rgba(236,72,153,0.25), inset 0 1px 0 rgba(255,255,255,0.14); }
-        .w-nagad:has(input:checked) { border-color: rgba(249,115,22,0.50); box-shadow: 0 4px 24px rgba(249,115,22,0.25), inset 0 1px 0 rgba(255,255,255,0.14); }
-        .w-rocket:has(input:checked) { border-color: rgba(168,85,247,0.50); box-shadow: 0 4px 24px rgba(168,85,247,0.25), inset 0 1px 0 rgba(255,255,255,0.14); }
+        .w-bkash:has(input:checked) { border-color: rgba(236,72,153,0.50); box-shadow: 0 4px 24px rgba(236,72,153,0.20), inset 0 1px 0 rgba(255,255,255,0.14); }
+        .w-nagad:has(input:checked) { border-color: rgba(249,115,22,0.50); box-shadow: 0 4px 24px rgba(249,115,22,0.20), inset 0 1px 0 rgba(255,255,255,0.14); }
+        .w-rocket:has(input:checked) { border-color: rgba(168,85,247,0.50); box-shadow: 0 4px 24px rgba(168,85,247,0.20), inset 0 1px 0 rgba(255,255,255,0.14); }
 
         .checkbox {
-            appearance: none; -webkit-appearance: none;
-            width: 24px; height: 24px;
+            appearance: none;
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
             border-radius: 8px;
             border: 1.5px solid rgba(255,255,255,0.20);
             background: linear-gradient(145deg, rgba(0,0,0,0.40), rgba(0,0,0,0.20));
             cursor: pointer;
-            transition: all 0.4s var(--spring);
-            position: relative; flex-shrink: 0;
+            transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+            position: relative;
+            flex-shrink: 0;
             box-shadow: inset 0 1px 2px rgba(0,0,0,0.40);
         }
 
@@ -503,7 +439,6 @@
         .checkbox:checked {
             background: linear-gradient(135deg, #10B981, #059669);
             border-color: #10B981;
-            transform: scale(1.1);
             box-shadow:
                 0 0 0 3px rgba(16,185,129,0.18),
                 0 0 24px rgba(16,185,129,0.50),
@@ -513,22 +448,30 @@
         .checkbox:checked::after {
             content: '';
             position: absolute;
-            width: 5px; height: 10px;
+            width: 5px;
+            height: 10px;
             border: solid white;
             border-width: 0 2.5px 2.5px 0;
             transform: rotate(45deg);
-            top: 2px; left: 8px;
+            top: 2px;
+            left: 8px;
         }
 
         /* ═══════════════════════════════════════════
            BADGE
         ═══════════════════════════════════════════ */
         .badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 6px 12px; border-radius: 999px;
-            font-size: 10px; font-weight: 800; letter-spacing: 0.12em;
-            transition: all 0.4s var(--spring);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
         .badge-offline {
@@ -545,12 +488,7 @@
             box-shadow: 0 0 28px rgba(16,185,129,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
         }
 
-        .badge-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: currentColor;
-            box-shadow: 0 0 8px currentColor;
-        }
-
+        .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
         .badge-online .badge-dot { animation: pulseDot 1.6s ease-in-out infinite; }
         .badge-offline .badge-dot { animation: pulseDot 2.4s ease-in-out infinite; }
 
@@ -564,14 +502,16 @@
         ═══════════════════════════════════════════ */
         .telemetry {
             background: linear-gradient(155deg,
-                rgba(16,185,129,0.10) 0%,
-                rgba(1,2,8,0.95) 30%,
-                rgba(1,2,8,0.98) 100%);
+                rgba(16,185,129,0.08) 0%,
+                rgba(2,3,8,0.95) 30%,
+                rgba(2,3,8,0.98) 100%);
             border: 1px solid rgba(16,185,129,0.25);
-            border-radius: 28px;
+            border-radius: 26px;
             padding: 18px;
-            position: relative; overflow: hidden;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             box-shadow:
                 0 10px 40px rgba(0,0,0,0.45),
                 inset 0 1px 0 rgba(255,255,255,0.12),
@@ -580,7 +520,8 @@
 
         .telemetry::before {
             content: '';
-            position: absolute; top: 0; left: 0; right: 0;
+            position: absolute;
+            top: 0; left: 0; right: 0;
             height: 1px;
             background: linear-gradient(90deg, transparent, rgba(16,185,129,0.65), transparent);
         }
@@ -590,7 +531,7 @@
             top: -50%; right: -20%;
             width: 280px; height: 280px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(16,185,129,0.30), transparent 70%);
+            background: radial-gradient(circle, rgba(16,185,129,0.28), transparent 70%);
             pointer-events: none;
             animation: glowFloat 6s ease-in-out infinite;
             filter: blur(24px);
@@ -601,36 +542,27 @@
             50% { transform: translate(-25px,25px); opacity: 1; }
         }
 
-        .scan-line {
-            position: absolute; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(16,185,129,0.6), transparent);
-            animation: scanMove 3s ease-in-out infinite;
-            pointer-events: none; filter: blur(1px);
-        }
-
-        @keyframes scanMove {
-            0% { top: 0; opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { top: 100%; opacity: 0; }
-        }
-
         /* ═══════════════════════════════════════════
            SECTION ICON
         ═══════════════════════════════════════════ */
         .s-icon {
-            width: 38px; height: 38px;
+            width: 38px;
+            height: 38px;
             border-radius: 13px;
-            display: flex; align-items: center; justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background: linear-gradient(145deg, rgba(255,255,255,0.13), rgba(255,255,255,0.03));
             border: 1px solid rgba(255,255,255,0.12);
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(0,0,0,0.25);
-            position: relative; overflow: hidden;
+            position: relative;
+            overflow: hidden;
         }
 
         .s-icon::before {
             content: '';
-            position: absolute; inset: 0;
+            position: absolute;
+            inset: 0;
             background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 60%);
         }
 
@@ -638,23 +570,16 @@
            ANIMATIONS
         ═══════════════════════════════════════════ */
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(36px) scale(0.94); filter: blur(10px); }
-            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            from { opacity: 0; transform: translateY(24px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
-        }
-
-        .animate-in { animation: fadeInUp 0.9s var(--smooth) both; }
-        .d1 { animation-delay: 0.08s; }
-        .d2 { animation-delay: 0.16s; }
-        .d3 { animation-delay: 0.24s; }
-        .d4 { animation-delay: 0.32s; }
-        .d5 { animation-delay: 0.40s; }
-
-        .float-anim { animation: float 4s ease-in-out infinite; }
+        .animate-in { animation: fadeInUp 0.65s cubic-bezier(0.4,0,0.2,1) both; }
+        .d1 { animation-delay: 0.05s; }
+        .d2 { animation-delay: 0.13s; }
+        .d3 { animation-delay: 0.21s; }
+        .d4 { animation-delay: 0.29s; }
+        .d5 { animation-delay: 0.37s; }
 
         .divider {
             height: 1px;
@@ -663,9 +588,13 @@
         }
 
         .label {
-            font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
-            text-transform: uppercase; color: var(--text-4);
-            margin-bottom: 6px; display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-4);
+            margin-bottom: 6px;
+            display: block;
         }
 
         .mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'ss01'; }
@@ -676,192 +605,7 @@
 
         .pb-safe { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 
-        .typewriter::after {
-            content: '▊'; color: var(--emerald);
-            animation: blink 1s step-end infinite;
-            font-weight: normal; margin-left: 2px;
-        }
-
-        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-
-        .glitch { animation: glitchAnim 5s infinite; }
-
-        @keyframes glitchAnim {
-            0%, 90%, 100% { transform: translate(0); }
-            92% { transform: translate(-1px, 1px); }
-            94% { transform: translate(1px, -1px); }
-            96% { transform: translate(-1px, -1px); }
-            98% { transform: translate(1px, 1px); }
-        }
-
-        .tilt-card {
-            transform-style: preserve-3d;
-            transition: transform 0.5s var(--spring);
-        }
-
-        .micro-pulse { animation: microPulse 3s ease-in-out infinite; }
-
-        @keyframes microPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-            20%, 40%, 60%, 80% { transform: translateX(5px); }
-        }
-
-        .shake { animation: shake 0.6s ease; }
-
-        .toast {
-            position: fixed; top: 20px; left: 50%;
-            transform: translateX(-50%) translateY(-120px) scale(0.9);
-            background: linear-gradient(145deg, rgba(16,185,129,0.25), rgba(16,185,129,0.08));
-            border: 1px solid rgba(16,185,129,0.45);
-            color: #34D399;
-            padding: 12px 20px; border-radius: 14px;
-            font-size: 13px; font-weight: 700;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 12px 32px rgba(16,185,129,0.30), inset 0 1px 0 rgba(255,255,255,0.18);
-            z-index: 100;
-            transition: transform 0.7s var(--spring);
-        }
-
-        .toast.show { transform: translateX(-50%) translateY(0) scale(1); }
-
-        .card-ripple {
-            position: absolute; border-radius: 50%;
-            transform: scale(0);
-            animation: cardRipple 0.8s ease-out;
-            background: radial-gradient(circle, rgba(16,185,129,0.15), transparent 70%);
-            pointer-events: none; z-index: 5;
-        }
-
-        @keyframes cardRipple { to { transform: scale(6); opacity: 0; } }
-
-        .soundwave {
-            display: inline-flex; align-items: flex-end; gap: 2px; height: 14px;
-        }
-
-        .soundwave span {
-            width: 2px; background: var(--emerald);
-            border-radius: 2px;
-            animation: soundBar 1s ease-in-out infinite;
-        }
-
-        .soundwave span:nth-child(1) { animation-delay: 0s; }
-        .soundwave span:nth-child(2) { animation-delay: 0.15s; }
-        .soundwave span:nth-child(3) { animation-delay: 0.3s; }
-        .soundwave span:nth-child(4) { animation-delay: 0.45s; }
-        .soundwave span:nth-child(5) { animation-delay: 0.6s; }
-
-        @keyframes soundBar {
-            0%, 100% { height: 4px; opacity: 0.5; }
-            50% { height: 14px; opacity: 1; }
-        }
-
-        .progress-line {
-            position: relative; height: 2px;
-            background: rgba(255,255,255,0.05); border-radius: 2px;
-            overflow: hidden; margin-top: 8px;
-        }
-
-        .progress-line::after {
-            content: '';
-            position: absolute; top: 0; left: -100%;
-            width: 40%; height: 100%;
-            background: linear-gradient(90deg, transparent, var(--emerald), transparent);
-            animation: progressSlide 2s ease-in-out infinite;
-        }
-
-        @keyframes progressSlide { 0% { left: -100%; } 100% { left: 200%; } }
-
-        .flicker { animation: flicker 3s infinite; }
-
-        @keyframes flicker {
-            0%, 100% { opacity: 1; }
-            5% { opacity: 0.85; }
-            10% { opacity: 1; }
-            15% { opacity: 0.9; }
-            20% { opacity: 1; }
-        }
-
-        @keyframes burst {
-            0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); }
-            70% { box-shadow: 0 0 0 30px rgba(16,185,129,0); }
-            100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
-        }
-
-        .burst-anim { animation: burst 1.2s ease-out; }
-
-        .particle-burst {
-            position: absolute; width: 4px; height: 4px;
-            border-radius: 50%; background: var(--emerald);
-            pointer-events: none;
-            animation: particleBurst 1.5s ease-out forwards;
-        }
-
-        @keyframes particleBurst {
-            0% { transform: translate(0,0) scale(1); opacity: 1; }
-            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-        }
-
-        .metric {
-            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 12px;
-            padding: 10px;
-            text-align: center;
-            transition: all 0.3s var(--smooth);
-        }
-
-        .metric:hover {
-            background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
-            border-color: rgba(16,185,129,0.30);
-            transform: translateY(-2px);
-        }
-
-        .metric-value {
-            font-size: 18px;
-            font-weight: 800;
-            color: #34D399;
-            font-family: 'JetBrains Mono', monospace;
-            line-height: 1;
-        }
-
-        .metric-label {
-            font-size: 9px;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-4);
-            margin-top: 4px;
-        }
-
-        .status-line {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--emerald), transparent);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            z-index: 50;
-            box-shadow: 0 0 20px rgba(16,185,129,0.8);
-        }
-
-        .status-line.online {
-            opacity: 1;
-            animation: statusLinePulse 2s ease-in-out infinite;
-        }
-
-        @keyframes statusLinePulse {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 1; }
-        }
-
-        .press-scale:active { transform: scale(0.96); }
-
+        /* Reduce motion for accessibility */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -873,58 +617,41 @@
 </head>
 <body>
 
-    <svg width="0" height="0" style="position: absolute; pointer-events: none;">
-        <defs>
-            <filter id="liquid-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-                <feTurbulence type="fractalNoise" baseFrequency="0.008 0.015" numOctaves="2" seed="3" result="noise" />
-                <feGaussianBlur in="noise" stdDeviation="3" result="smoothNoise" />
-                <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="18" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-        </defs>
-    </svg>
-
-    <div class="bg-layer">
-        <div class="bg-mesh"></div>
-        <div class="bg-blob bg-blob-1"></div>
-        <div class="bg-blob bg-blob-2"></div>
-        <div class="bg-blob bg-blob-3"></div>
-        <div class="bg-blob bg-blob-4"></div>
+    <!-- ═══════ DEEP SPACE BACKGROUND ═══════ -->
+    <div class="space-bg">
+        <div class="space-grid"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
     </div>
-
-    <div class="star-field"></div>
-    <div class="grid-overlay"></div>
-    <canvas id="particles"></canvas>
-    <canvas id="confetti"></canvas>
     <div class="grain"></div>
     <div class="cursor-glow" id="cursorGlow"></div>
-    <div class="status-line" id="statusLine"></div>
 
     <main class="max-w-md mx-auto px-4 pt-4 pb-safe min-h-screen">
 
-        <!-- HEADER -->
+        <!-- ═══════ HEADER ═══════ -->
         <header class="flex items-center justify-between mb-6 pt-2 animate-in">
             <div class="flex items-center gap-3">
                 <div class="relative">
-                    <div class="w-13 h-13 rounded-2xl flex items-center justify-center relative overflow-hidden glitch float-anim"
-                         style="width: 52px; height: 52px;
-                                background: linear-gradient(145deg, rgba(16,185,129,0.45), rgba(16,185,129,0.10));
-                                border: 1px solid rgba(16,185,129,0.50);
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center relative overflow-hidden"
+                         style="background: linear-gradient(145deg, rgba(16,185,129,0.40), rgba(16,185,129,0.08));
+                                border: 1px solid rgba(16,185,129,0.45);
                                 box-shadow:
-                                    0 10px 36px rgba(16,185,129,0.40),
-                                    0 0 60px rgba(16,185,129,0.20),
-                                    inset 0 1px 0 rgba(255,255,255,0.32),
-                                    inset 0 -1px 0 rgba(0,0,0,0.25);">
-                        <svg class="w-7 h-7 text-emerald-300 relative z-10" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"
-                             style="filter: drop-shadow(0 0 12px rgba(16,185,129,1));">
+                                    0 10px 32px rgba(16,185,129,0.35),
+                                    inset 0 1px 0 rgba(255,255,255,0.28),
+                                    inset 0 -1px 0 rgba(0,0,0,0.22);">
+                        <svg class="w-6 h-6 text-emerald-300 relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                             style="filter: drop-shadow(0 0 10px rgba(16,185,129,0.9));">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
                         </svg>
-                        <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 55%);"></div>
+                        <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.32), transparent 55%);"></div>
                     </div>
-                    <div class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#010208]"
-                         style="box-shadow: 0 0 16px rgba(16,185,129,1); animation: pulseDot 1.8s ease-in-out infinite;"></div>
+                    <div class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#020308]"
+                         style="box-shadow: 0 0 14px rgba(16,185,129,0.9); animation: pulseDot 2s ease-in-out infinite;"></div>
                 </div>
                 <div>
-                    <h1 class="text-[18px] font-extrabold tracking-tight text-white leading-tight">UCBOT SMS Reader</h1>
+                    <h1 class="text-[17px] font-extrabold tracking-tight text-white leading-tight">UCBOT SMS Reader</h1>
                     <p class="text-[11px] text-slate-400 font-medium tracking-wide mt-0.5">Payment Gateway Forwarder</p>
                 </div>
             </div>
@@ -936,282 +663,250 @@
 
         <div class="space-y-4">
 
-            <!-- SERVER CONFIG -->
-            <section class="liquid-glass tilt-card animate-in d1" onclick="handleCardClick(event, this)">
-                <div class="lg-backdrop"></div>
-                <div class="lg-body p-5">
-                    <div class="lg-caustic"></div>
-                    <div class="lg-shimmer" style="animation-delay: 1s;"></div>
+            <!-- ═══════ SERVER CONFIG ═══════ -->
+            <section class="glass p-5 animate-in d1">
+                <div class="glass-refract"></div>
+                <div class="glass-shimmer" style="animation-delay: 1s;"></div>
 
-                    <div class="flex items-center gap-2.5 mb-4 relative z-10">
-                        <div class="s-icon micro-pulse">
-                            <svg class="w-4 h-4 text-slate-200 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 class="text-[13px] font-bold text-white tracking-tight">Server & Credentials</h2>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Configure your gateway endpoint</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-3.5 relative z-10">
-                        <div>
-                            <label class="label">Server URL</label>
-                            <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
-                                    </svg>
-                                </div>
-                                <input type="text" id="serverUrl" class="input-liquid" placeholder="https://your-server.com" oninput="checkValid(this)">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="label">Admin Username</label>
-                            <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                                    </svg>
-                                </div>
-                                <input type="text" id="username" class="input-liquid" placeholder="Username" oninput="checkValid(this)">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="label">Admin Password</label>
-                            <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                                    </svg>
-                                </div>
-                                <input type="password" id="password" class="input-liquid" placeholder="••••••••" oninput="checkValid(this)">
-                            </div>
-                        </div>
-
-                        <button id="connectBtn" onclick="handleConnect()" class="magnetic liquid-btn btn-primary w-full mt-1">
-                            <span class="flex items-center justify-center gap-2 relative z-10">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                </svg>
-                                Connect & Authenticate
-                            </span>
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- WALLET GATEWAYS -->
-            <section class="liquid-glass tilt-card animate-in d2" onclick="handleCardClick(event, this)">
-                <div class="lg-backdrop"></div>
-                <div class="lg-body p-5">
-                    <div class="lg-caustic"></div>
-                    <div class="lg-shimmer" style="animation-delay: 1.8s;"></div>
-
-                    <div class="flex items-center gap-2.5 mb-4 relative z-10">
-                        <div class="s-icon micro-pulse">
-                            <svg class="w-4 h-4 text-slate-200 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 class="text-[13px] font-bold text-white tracking-tight">Active Wallet Gateways</h2>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Choose which wallets to monitor</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-2.5 relative z-10">
-                        <label class="wallet w-bkash press-scale">
-                            <div class="flex items-center gap-3 relative z-10">
-                                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm relative overflow-hidden"
-                                     style="background: linear-gradient(145deg, rgba(236,72,153,0.32), rgba(236,72,153,0.08));
-                                            border: 1px solid rgba(236,72,153,0.38);
-                                            color: #F472B6;
-                                            box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(236,72,153,0.22);">
-                                    <span class="relative z-10">bK</span>
-                                    <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), transparent 60%);"></div>
-                                </div>
-                                <div>
-                                    <span class="text-[13px] font-semibold text-white block">bKash</span>
-                                    <span class="text-[10px] text-slate-400">Personal Wallet</span>
-                                </div>
-                            </div>
-                            <input type="checkbox" id="onBkash" onchange="saveToggles()" class="checkbox relative z-10">
-                        </label>
-
-                        <label class="wallet w-nagad press-scale">
-                            <div class="flex items-center gap-3 relative z-10">
-                                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm relative overflow-hidden"
-                                     style="background: linear-gradient(145deg, rgba(249,115,22,0.32), rgba(249,115,22,0.08));
-                                            border: 1px solid rgba(249,115,22,0.38);
-                                            color: #FB923C;
-                                            box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(249,115,22,0.22);">
-                                    <span class="relative z-10">Na</span>
-                                    <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), transparent 60%);"></div>
-                                </div>
-                                <div>
-                                    <span class="text-[13px] font-semibold text-white block">Nagad</span>
-                                    <span class="text-[10px] text-slate-400">Personal Wallet</span>
-                                </div>
-                            </div>
-                            <input type="checkbox" id="onNagad" onchange="saveToggles()" class="checkbox relative z-10">
-                        </label>
-
-                        <label class="wallet w-rocket press-scale">
-                            <div class="flex items-center gap-3 relative z-10">
-                                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm relative overflow-hidden"
-                                     style="background: linear-gradient(145deg, rgba(168,85,247,0.32), rgba(168,85,247,0.08));
-                                            border: 1px solid rgba(168,85,247,0.38);
-                                            color: #C084FC;
-                                            box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(168,85,247,0.22);">
-                                    <span class="relative z-10">Ro</span>
-                                    <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), transparent 60%);"></div>
-                                </div>
-                                <div>
-                                    <span class="text-[13px] font-semibold text-white block">Rocket</span>
-                                    <span class="text-[10px] text-slate-400">Personal Wallet</span>
-                                </div>
-                            </div>
-                            <input type="checkbox" id="onRocket" onchange="saveToggles()" class="checkbox relative z-10">
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <!-- CONTROL CENTER -->
-            <section class="liquid-glass tilt-card animate-in d3" onclick="handleCardClick(event, this)">
-                <div class="lg-backdrop"></div>
-                <div class="lg-body p-5">
-                    <div class="lg-caustic"></div>
-                    <div class="lg-shimmer" style="animation-delay: 2.4s;"></div>
-
-                    <div class="flex items-center gap-2.5 mb-4 relative z-10">
-                        <div class="s-icon micro-pulse">
-                            <svg class="w-4 h-4 text-slate-200 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 class="text-[13px] font-bold text-white tracking-tight">Service Control Center</h2>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Manage forwarding service lifecycle</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5 mb-2.5 relative z-10">
-                        <button id="startBtn" onclick="startService()" class="magnetic liquid-btn btn-start py-3 text-[12px] font-bold tracking-wide">
-                            <span class="flex items-center justify-center gap-1.5 relative z-10">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M8 5v14l11-7z"/>
-                                </svg>
-                                Start Service
-                            </span>
-                        </button>
-                        <button id="stopBtn" onclick="stopService()" class="magnetic liquid-btn btn-stop py-3 text-[12px] font-bold tracking-wide">
-                            <span class="flex items-center justify-center gap-1.5 relative z-10">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                                    <rect x="6" y="6" width="12" height="12" rx="1"/>
-                                </svg>
-                                Stop Service
-                            </span>
-                        </button>
-                    </div>
-
-                    <button onclick="sendTestSms()" class="magnetic btn-glass w-full mb-2.5 relative z-10">
-                        <svg class="w-3.5 h-3.5 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                <div class="flex items-center gap-2.5 mb-4 relative z-10">
+                    <div class="s-icon">
+                        <svg class="w-4 h-4 text-slate-200 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
-                        <span class="relative z-10">Send Test SMS to Server</span>
-                    </button>
+                    </div>
+                    <div>
+                        <h2 class="text-[13px] font-bold text-white tracking-tight">Server & Credentials</h2>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Configure your gateway endpoint</p>
+                    </div>
+                </div>
 
-                    <button onclick="requestBattery()" class="magnetic liquid-btn btn-amber w-full py-3 text-[12px] font-bold tracking-wide relative z-10">
-                        <span class="flex items-center justify-center gap-1.5 relative z-10">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div class="space-y-3.5 relative z-10">
+                    <div>
+                        <label class="label">Server URL</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="serverUrl" class="input-liquid" placeholder="https://your-server.com">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="label">Admin Username</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                </svg>
+                            </div>
+                            <input type="text" id="username" class="input-liquid" placeholder="Username">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="label">Admin Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                            </div>
+                            <input type="password" id="password" class="input-liquid" placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <button onclick="handleConnect()" class="magnetic liquid-btn btn-primary w-full mt-1">
+                        <span class="flex items-center justify-center gap-2 relative z-10">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                             </svg>
-                            Disable Battery Optimization
+                            Connect & Authenticate
                         </span>
                     </button>
                 </div>
             </section>
 
-            <!-- LIVE TELEMETRY -->
-            <section class="telemetry tilt-card animate-in d4">
+            <!-- ═══════ WALLET GATEWAYS ═══════ -->
+            <section class="glass p-5 animate-in d2">
+                <div class="glass-refract"></div>
+                <div class="glass-shimmer" style="animation-delay: 1.8s;"></div>
+
+                <div class="flex items-center gap-2.5 mb-4 relative z-10">
+                    <div class="s-icon">
+                        <svg class="w-4 h-4 text-slate-200 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-[13px] font-bold text-white tracking-tight">Active Wallet Gateways</h2>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Choose which wallets to monitor</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 relative z-10">
+                    <label class="wallet w-bkash">
+                        <div class="flex items-center gap-3 relative z-10">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm relative overflow-hidden"
+                                 style="background: linear-gradient(145deg, rgba(236,72,153,0.32), rgba(236,72,153,0.08));
+                                        border: 1px solid rgba(236,72,153,0.38);
+                                        color: #F472B6;
+                                        box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(236,72,153,0.22);">
+                                <span class="relative z-10">bK</span>
+                                <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), transparent 60%);"></div>
+                            </div>
+                            <div>
+                                <span class="text-[13px] font-semibold text-white block">bKash</span>
+                                <span class="text-[10px] text-slate-400">Personal Wallet</span>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="onBkash" onchange="saveToggles()" class="checkbox relative z-10">
+                    </label>
+
+                    <label class="wallet w-nagad">
+                        <div class="flex items-center gap-3 relative z-10">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm relative overflow-hidden"
+                                 style="background: linear-gradient(145deg, rgba(249,115,22,0.32), rgba(249,115,22,0.08));
+                                        border: 1px solid rgba(249,115,22,0.38);
+                                        color: #FB923C;
+                                        box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(249,115,22,0.22);">
+                                <span class="relative z-10">Na</span>
+                                <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), transparent 60%);"></div>
+                            </div>
+                            <div>
+                                <span class="text-[13px] font-semibold text-white block">Nagad</span>
+                                <span class="text-[10px] text-slate-400">Personal Wallet</span>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="onNagad" onchange="saveToggles()" class="checkbox relative z-10">
+                    </label>
+
+                    <label class="wallet w-rocket">
+                        <div class="flex items-center gap-3 relative z-10">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm relative overflow-hidden"
+                                 style="background: linear-gradient(145deg, rgba(168,85,247,0.32), rgba(168,85,247,0.08));
+                                        border: 1px solid rgba(168,85,247,0.38);
+                                        color: #C084FC;
+                                        box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(168,85,247,0.22);">
+                                <span class="relative z-10">Ro</span>
+                                <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.22), transparent 60%);"></div>
+                            </div>
+                            <div>
+                                <span class="text-[13px] font-semibold text-white block">Rocket</span>
+                                <span class="text-[10px] text-slate-400">Personal Wallet</span>
+                            </div>
+                        </div>
+                        <input type="checkbox" id="onRocket" onchange="saveToggles()" class="checkbox relative z-10">
+                    </label>
+                </div>
+            </section>
+
+            <!-- ═══════ CONTROL CENTER ═══════ -->
+            <section class="glass p-5 animate-in d3">
+                <div class="glass-refract"></div>
+                <div class="glass-shimmer" style="animation-delay: 2.4s;"></div>
+
+                <div class="flex items-center gap-2.5 mb-4 relative z-10">
+                    <div class="s-icon">
+                        <svg class="w-4 h-4 text-slate-200 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-[13px] font-bold text-white tracking-tight">Service Control Center</h2>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Manage forwarding service lifecycle</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 mb-2.5 relative z-10">
+                    <button onclick="startService()" class="magnetic liquid-btn btn-start py-3 text-[12px] font-bold tracking-wide">
+                        <span class="flex items-center justify-center gap-1.5 relative z-10">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            Start Service
+                        </span>
+                    </button>
+                    <button onclick="stopService()" class="magnetic liquid-btn btn-stop py-3 text-[12px] font-bold tracking-wide">
+                        <span class="flex items-center justify-center gap-1.5 relative z-10">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                <rect x="6" y="6" width="12" height="12" rx="1"/>
+                            </svg>
+                            Stop Service
+                        </span>
+                    </button>
+                </div>
+
+                <button onclick="sendTestSms()" class="magnetic btn-glass w-full mb-2.5 relative z-10">
+                    <svg class="w-3.5 h-3.5 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="relative z-10">Send Test SMS to Server</span>
+                </button>
+
+                <button onclick="requestBattery()" class="magnetic liquid-btn btn-amber w-full py-3 text-[12px] font-bold tracking-wide relative z-10">
+                    <span class="flex items-center justify-center gap-1.5 relative z-10">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Disable Battery Optimization
+                    </span>
+                </button>
+            </section>
+
+            <!-- ═══════ LIVE TELEMETRY ═══════ -->
+            <section class="telemetry animate-in d4">
                 <div class="telemetry-glow"></div>
-                <div class="scan-line"></div>
 
                 <div class="flex items-center justify-between mb-3 relative z-10">
                     <div class="flex items-center gap-2">
                         <div class="w-2 h-2 rounded-full bg-emerald-400"
-                             style="box-shadow: 0 0 14px rgba(16,185,129,1); animation: pulseDot 1.6s ease-in-out infinite;"></div>
+                             style="box-shadow: 0 0 14px rgba(16,185,129,0.95); animation: pulseDot 1.6s ease-in-out infinite;"></div>
                         <h2 class="text-[11px] font-bold text-emerald-400 tracking-[0.14em] uppercase">Live Telemetry</h2>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <div class="soundwave">
-                            <span></span><span></span><span></span><span></span><span></span>
-                        </div>
-                        <span class="text-[9px] text-slate-500 mono font-semibold">REAL-TIME</span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-3 gap-2 mb-3 relative z-10">
-                    <div class="metric">
-                        <div class="metric-value" id="metricSms">0</div>
-                        <div class="metric-label">SMS</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-value" id="metricUptime">0s</div>
-                        <div class="metric-label">Uptime</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-value" id="metricLatency">--</div>
-                        <div class="metric-label">Latency</div>
-                    </div>
+                    <span class="text-[9px] text-slate-500 mono font-semibold">REAL-TIME</span>
                 </div>
 
                 <div class="divider relative z-10"></div>
 
                 <div class="relative z-10">
-                    <div id="statusText" class="text-[13px] text-slate-100 font-semibold mb-2 typewriter">Not connected</div>
+                    <div id="statusText" class="text-[13px] text-slate-100 font-semibold mb-2">Not connected</div>
                     <div id="serviceStatus" class="text-[11px] text-slate-400 mono whitespace-pre-line leading-relaxed">Initializing...</div>
-                    <div class="progress-line"></div>
                 </div>
             </section>
 
-            <!-- RELIABILITY TIPS -->
-            <section class="liquid-glass tilt-card animate-in d5" onclick="handleCardClick(event, this)">
-                <div class="lg-backdrop"></div>
-                <div class="lg-body p-4">
-                    <div class="lg-caustic"></div>
-                    <div class="flex items-start gap-3 relative z-10">
-                        <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 relative overflow-hidden micro-pulse"
-                             style="background: linear-gradient(145deg, rgba(245,158,11,0.28), rgba(245,158,11,0.06));
-                                    border: 1px solid rgba(245,158,11,0.32);
-                                    box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(245,158,11,0.18);">
-                            <svg class="w-4 h-4 text-amber-400 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                            </svg>
-                        </div>
-                        <div class="flex-1">
-                            <p class="text-[12px] font-bold text-amber-300 mb-2 tracking-tight">Reliability Notice</p>
-                            <ul class="space-y-1.5 text-[11px] text-amber-200/70 leading-relaxed">
-                                <li class="flex items-start gap-2">
-                                    <span class="w-1 h-1 rounded-full bg-amber-400/70 mt-1.5 flex-shrink-0"></span>
-                                    Disable Battery Optimization for background operation
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="w-1 h-1 rounded-full bg-amber-400/70 mt-1.5 flex-shrink-0"></span>
-                                    MIUI users: Enable Autostart in security settings
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="w-1 h-1 rounded-full bg-amber-400/70 mt-1.5 flex-shrink-0"></span>
-                                    Lock app in Recent Tasks to prevent termination
-                                </li>
-                            </ul>
-                        </div>
+            <!-- ═══════ RELIABILITY TIPS ═══════ -->
+            <section class="animate-in d5 glass p-4"
+                     style="background: linear-gradient(145deg, rgba(245,158,11,0.10), rgba(245,158,11,0.02));
+                            border-color: rgba(245,158,11,0.22);">
+                <div class="glass-refract"></div>
+                <div class="flex items-start gap-3 relative z-10">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 relative overflow-hidden"
+                         style="background: linear-gradient(145deg, rgba(245,158,11,0.28), rgba(245,158,11,0.06));
+                                border: 1px solid rgba(245,158,11,0.32);
+                                box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 4px 14px rgba(245,158,11,0.18);">
+                        <svg class="w-4 h-4 text-amber-400 relative z-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-[12px] font-bold text-amber-300 mb-2 tracking-tight">Reliability Notice</p>
+                        <ul class="space-y-1.5 text-[11px] text-amber-200/70 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="w-1 h-1 rounded-full bg-amber-400/70 mt-1.5 flex-shrink-0"></span>
+                                Disable Battery Optimization for background operation
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1 h-1 rounded-full bg-amber-400/70 mt-1.5 flex-shrink-0"></span>
+                                MIUI users: Enable Autostart in security settings
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="w-1 h-1 rounded-full bg-amber-400/70 mt-1.5 flex-shrink-0"></span>
+                                Lock app in Recent Tasks to prevent termination
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -1219,142 +914,22 @@
         </div>
     </main>
 
-    <div id="toast" class="toast"></div>
-
     <script>
-        (function initParticles() {
-            const canvas = document.getElementById('particles');
-            const ctx = canvas.getContext('2d');
-            let W, H, particles = [];
-
-            function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-            resize();
-            window.addEventListener('resize', resize);
-
-            const COLORS = ['16,185,129', '59,130,246', '139,92,246', '236,72,153'];
-
-            function createParticle() {
-                return {
-                    x: Math.random() * W, y: Math.random() * H,
-                    r: Math.random() * 1.8 + 0.5,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: (Math.random() - 0.5) * 0.5,
-                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
-                    alpha: Math.random() * 0.5 + 0.2,
-                    pulse: Math.random() * Math.PI * 2
-                };
-            }
-
-            for (let i = 0; i < 60; i++) particles.push(createParticle());
-
-            function draw() {
-                ctx.clearRect(0, 0, W, H);
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.vx; p.y += p.vy; p.pulse += 0.02;
-                    if (p.x < 0 || p.x > W) p.vx *= -1;
-                    if (p.y < 0 || p.y > H) p.vy *= -1;
-                    const a = p.alpha * (0.6 + 0.4 * Math.sin(p.pulse));
-                    const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 8);
-                    grd.addColorStop(0, `rgba(${p.color},${a})`);
-                    grd.addColorStop(1, `rgba(${p.color},0)`);
-                    ctx.fillStyle = grd;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 8, 0, Math.PI * 2); ctx.fill();
-                    ctx.fillStyle = `rgba(${p.color},${a})`;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-                }
-                for (let i = 0; i < particles.length; i++) {
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const dx = particles[i].x - particles[j].x;
-                        const dy = particles[i].y - particles[j].y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < 130) {
-                            ctx.strokeStyle = `rgba(16,185,129,${0.10 * (1 - dist / 130)})`;
-                            ctx.lineWidth = 0.6;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[i].x, particles[i].y);
-                            ctx.lineTo(particles[j].x, particles[j].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
-
-        const confettiCanvas = document.getElementById('confetti');
-        const confettiCtx = confettiCanvas.getContext('2d');
-        let confettiPieces = [];
-
-        function resizeConfetti() {
-            confettiCanvas.width = window.innerWidth;
-            confettiCanvas.height = window.innerHeight;
-        }
-        resizeConfetti();
-        window.addEventListener('resize', resizeConfetti);
-
-        function launchConfetti() {
-            const colors = ['#10B981', '#34D399', '#3B82F6', '#8B5CF6', '#EC4899', '#F59E0B'];
-            for (let i = 0; i < 100; i++) {
-                confettiPieces.push({
-                    x: window.innerWidth / 2, y: window.innerHeight / 3,
-                    vx: (Math.random() - 0.5) * 16,
-                    vy: Math.random() * -16 - 4,
-                    size: Math.random() * 6 + 3,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    rotation: Math.random() * Math.PI * 2,
-                    rotationSpeed: (Math.random() - 0.5) * 0.35,
-                    gravity: 0.35, life: 1
-                });
-            }
-            animateConfetti();
-        }
-
-        let confettiRunning = false;
-        function animateConfetti() {
-            if (confettiRunning) return;
-            confettiRunning = true;
-            function tick() {
-                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-                for (let i = confettiPieces.length - 1; i >= 0; i--) {
-                    const p = confettiPieces[i];
-                    p.x += p.vx; p.y += p.vy; p.vy += p.gravity;
-                    p.rotation += p.rotationSpeed; p.life -= 0.012;
-                    if (p.life <= 0) { confettiPieces.splice(i, 1); continue; }
-                    confettiCtx.save();
-                    confettiCtx.translate(p.x, p.y);
-                    confettiCtx.rotate(p.rotation);
-                    confettiCtx.globalAlpha = p.life;
-                    confettiCtx.fillStyle = p.color;
-                    confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-                    confettiCtx.restore();
-                }
-                if (confettiPieces.length > 0) requestAnimationFrame(tick);
-                else { confettiRunning = false; confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
-            }
-            tick();
-        }
-
+        /* ═══════════════════════════════════════════
+           CURSOR SPOTLIGHT (desktop only)
+        ═══════════════════════════════════════════ */
         const cursorGlow = document.getElementById('cursorGlow');
         const isTouch = window.matchMedia('(hover: none)').matches;
-
         if (!isTouch) {
-            let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0, trailTimer = 0;
+            let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
             document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX; mouseY = e.clientY;
+                mouseX = e.clientX;
+                mouseY = e.clientY;
                 cursorGlow.style.opacity = '1';
-                trailTimer++;
-                if (trailTimer % 3 === 0) {
-                    const trail = document.createElement('div');
-                    trail.className = 'cursor-trail';
-                    trail.style.left = (e.clientX - 3) + 'px';
-                    trail.style.top = (e.clientY - 3) + 'px';
-                    document.body.appendChild(trail);
-                    setTimeout(() => trail.remove(), 500);
-                }
             });
-            document.addEventListener('mouseleave', () => { cursorGlow.style.opacity = '0'; });
+            document.addEventListener('mouseleave', () => {
+                cursorGlow.style.opacity = '0';
+            });
             function animateGlow() {
                 glowX += (mouseX - glowX) * 0.12;
                 glowY += (mouseY - glowY) * 0.12;
@@ -1365,6 +940,9 @@
             animateGlow();
         }
 
+        /* ═══════════════════════════════════════════
+           MAGNETIC BUTTONS
+        ═══════════════════════════════════════════ */
         if (!isTouch) {
             document.querySelectorAll('.magnetic').forEach(btn => {
                 btn.addEventListener('mousemove', (e) => {
@@ -1373,23 +951,17 @@
                     const y = e.clientY - rect.top - rect.height / 2;
                     btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
                 });
-                btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-            });
-
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = (e.clientX - rect.left) / rect.width - 0.5;
-                    const y = (e.clientY - rect.top) / rect.height - 0.5;
-                    card.style.transform = `perspective(1000px) rotateY(${x * 3}deg) rotateX(${-y * 3}deg) translateY(-2px)`;
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = '';
                 });
-                card.addEventListener('mouseleave', () => { card.style.transform = ''; });
             });
         }
 
+        /* ═══════════════════════════════════════════
+           RIPPLE EFFECT ON CLICK
+        ═══════════════════════════════════════════ */
         document.querySelectorAll('.liquid-btn, .btn-glass').forEach(btn => {
             btn.addEventListener('click', function(e) {
-                e.stopPropagation();
                 const rect = this.getBoundingClientRect();
                 const size = Math.max(rect.width, rect.height);
                 const ripple = document.createElement('span');
@@ -1402,109 +974,21 @@
             });
         });
 
-        function handleCardClick(e, card) {
-            if (e.target.closest('input, button, label')) return;
-            const body = card.querySelector('.lg-body');
-            if (!body) return;
-            const rect = body.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const ripple = document.createElement('span');
-            ripple.className = 'card-ripple';
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-            body.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 800);
-        }
-
+        /* ═══════════════════════════════════════════
+           PARALLAX BLOBS ON SCROLL (subtle)
+        ═══════════════════════════════════════════ */
+        let scrollY = 0;
         window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            document.querySelectorAll('.bg-blob').forEach((blob, i) => {
-                blob.style.marginTop = (scrollY * (i + 1) * 0.02) + 'px';
+            scrollY = window.scrollY;
+            document.querySelectorAll('.blob').forEach((blob, i) => {
+                const speed = (i + 1) * 0.02;
+                blob.style.transform = `translateY(${scrollY * speed}px)`;
             });
         }, { passive: true });
 
-        function typewriterEffect(el, text) {
-            el.textContent = '';
-            el.classList.add('typewriter');
-            let i = 0;
-            function type() {
-                if (i < text.length) {
-                    el.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(type, 40);
-                } else {
-                    setTimeout(() => el.classList.remove('typewriter'), 1500);
-                }
-            }
-            type();
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
-
-        function shakeElement(el) {
-            el.classList.add('shake');
-            setTimeout(() => el.classList.remove('shake'), 600);
-        }
-
-        function checkValid(el) {
-            if (el.value.trim().length > 0) el.classList.add('valid');
-            else el.classList.remove('valid');
-        }
-
-        function particleBurstAround(el) {
-            const rect = el.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            for (let i = 0; i < 16; i++) {
-                const angle = (i / 16) * Math.PI * 2;
-                const distance = 40 + Math.random() * 40;
-                const p = document.createElement('div');
-                p.className = 'particle-burst';
-                p.style.left = cx + 'px';
-                p.style.top = cy + 'px';
-                p.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
-                p.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
-                document.body.appendChild(p);
-                setTimeout(() => p.remove(), 1500);
-            }
-        }
-
-        let smsCount = 0;
-        let uptimeStart = null;
-
-        function updateMetrics() {
-            document.getElementById('metricSms').textContent = smsCount;
-            if (uptimeStart) {
-                const sec = Math.floor((Date.now() - uptimeStart) / 1000);
-                const min = Math.floor(sec / 60);
-                const hrs = Math.floor(min / 60);
-                let display = '';
-                if (hrs > 0) display = hrs + 'h';
-                else if (min > 0) display = min + 'm';
-                else display = sec + 's';
-                document.getElementById('metricUptime').textContent = display;
-            }
-        }
-        setInterval(updateMetrics, 1000);
-
-        function setButtonLoading(btn, loading) {
-            if (loading) {
-                btn.classList.add('btn-loading');
-                btn.disabled = true;
-            } else {
-                btn.classList.remove('btn-loading');
-                btn.disabled = false;
-            }
-        }
-
-        let wasConnected = false;
-
+        /* ═══════════════════════════════════════════
+           ANDROID BRIDGE FUNCTIONS
+        ═══════════════════════════════════════════ */
         function loadConfig() {
             if (window.Android && typeof window.Android.getConfig === 'function') {
                 let json = window.Android.getConfig();
@@ -1517,30 +1001,13 @@
                     document.getElementById('onNagad').checked = !!data.on_nagad;
                     document.getElementById('onRocket').checked = !!data.on_rocket;
 
-                    checkValid(document.getElementById('serverUrl'));
-                    checkValid(document.getElementById('username'));
-
                     let badge = document.getElementById('connectionBadge');
-                    let statusLine = document.getElementById('statusLine');
-
                     if (data.connected) {
                         badge.innerHTML = '<span class="badge-dot"></span> ONLINE';
-                        badge.className = 'badge badge-online flicker';
-                        statusLine.classList.add('online');
-                        if (!wasConnected) {
-                            wasConnected = true;
-                            badge.classList.add('burst-anim');
-                            showToast('✓ Connected successfully!');
-                            launchConfetti();
-                            particleBurstAround(badge);
-                            setButtonLoading(document.getElementById('connectBtn'), false);
-                            setTimeout(() => badge.classList.remove('burst-anim'), 1200);
-                        }
+                        badge.className = 'badge badge-online';
                     } else {
                         badge.innerHTML = '<span class="badge-dot"></span> OFFLINE';
                         badge.className = 'badge badge-offline';
-                        statusLine.classList.remove('online');
-                        wasConnected = false;
                     }
                 } catch(e) {}
             }
@@ -1556,71 +1023,42 @@
         }
 
         function handleConnect() {
-            let server = document.getElementById('serverUrl').value.trim();
-            let user = document.getElementById('username').value.trim();
+            let server = document.getElementById('serverUrl').value;
+            let user = document.getElementById('username').value;
             let pass = document.getElementById('password').value;
-
-            if (!server) {
-                shakeElement(document.getElementById('serverUrl'));
-                showToast('⚠ Server URL required');
-                return;
-            }
-            if (!user) {
-                shakeElement(document.getElementById('username'));
-                showToast('⚠ Username required');
-                return;
-            }
-
             saveToggles();
-            showToast('⟳ Connecting...');
-            setButtonLoading(document.getElementById('connectBtn'), true);
             if (window.Android && typeof window.Android.connect === 'function') {
                 window.Android.connect(server, user, pass);
             }
-            setTimeout(() => setButtonLoading(document.getElementById('connectBtn'), false), 2500);
         }
 
         function startService() {
             saveToggles();
-            const btn = document.getElementById('startBtn');
-            btn.classList.add('active');
-            uptimeStart = Date.now();
-            showToast('▶ Starting service...');
             if (window.Android && typeof window.Android.startService === 'function') {
                 window.Android.startService();
             }
         }
 
         function stopService() {
-            const btn = document.getElementById('startBtn');
-            btn.classList.remove('active');
-            uptimeStart = null;
-            document.getElementById('metricUptime').textContent = '0s';
-            showToast('⏹ Stopping service...');
             if (window.Android && typeof window.Android.stopService === 'function') {
                 window.Android.stopService();
             }
         }
 
         function sendTestSms() {
-            showToast('🧪 Sending test SMS...');
             if (window.Android && typeof window.Android.sendTestSms === 'function') {
                 window.Android.sendTestSms();
             }
         }
 
         function requestBattery() {
-            showToast('⚡ Opening battery settings...');
             if (window.Android && typeof window.Android.requestBattery === 'function') {
                 window.Android.requestBattery();
             }
         }
 
         function updateTelemetry(status, telemetry) {
-            const statusEl = document.getElementById('statusText');
-            if (statusEl.textContent !== status) {
-                typewriterEffect(statusEl, status);
-            }
+            document.getElementById('statusText').innerText = status;
             document.getElementById('serviceStatus').innerText = telemetry;
             loadConfig();
         }
